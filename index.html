@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Niharika ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<section class="hero">
+
+<h1>For Niharika 🤍</h1>
+
+<p class="subtitle">
+A little message from my heart...
+</p>
+
+<button id="startBtn">
+Open My Heart ❤️
+</button>
+
+</section>
+
+<section id="mainContent" class="hidden">
+
+<div class="slideshow">
+
+<img id="slide" src="photo1.jpg">
+
+</div>
+
+<div class="message">
+
+<h2>I'm Sorry...</h2>
+
+<p id="typing"></p>
+
+</div>
+
+</section>
+
+<section class="ending">
+
+<h1>Thank You 🤍</h1>
+
+<p>
+
+No matter what happens...
+
+You'll always be someone I'll respect,
+
+care about,
+
+and wish the very best for.
+
+</p>
+
+<h2>— Ayush</h2>
+
+</section>
+
+<script>
+
+const text=`Dear Niharika,
+
+I don't know if this message will change anything.
+
+I just wanted to say that I'm truly sorry for whatever I have done.
+
+If I ever hurt you, disappointed you, or made you feel bad, I genuinely regret it.
+
+No matter what happens,
+
+you'll always be my priority in my heart.
+
+Thank you for every smile, every conversation and every memory.
+
+I don't expect anything in return.
+
+I simply wanted you to know...
+
+I'm really sorry.
+
+Take care of yourself.
+
+❤️`;
+
+let i=0;
+
+const typing=document.getElementById("typing");
+
+document.getElementById("startBtn").onclick=()=>{
+
+document.getElementById("mainContent").classList.remove("hidden");
+
+window.scrollTo({
+top:window.innerHeight,
+behavior:"smooth"
+});
+
+type();
+
+}
+
+function type(){
+
+if(i<text.length){
+
+typing.innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(type,40);
+
+}
+
+}
+
+const photos=[
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg"
+];
+
+let current=0;
+
+setInterval(()=>{
+
+current++;
+
+if(current>=photos.length){
+
+current=0;
+
+}
+
+document.getElementById("slide").src=photos[current];
+
+},3500);
+
+</script>
+
+</body>
+</html>
